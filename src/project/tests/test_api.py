@@ -1,4 +1,5 @@
 from http import HTTPStatus
+from freezegun import freeze_time
 
 
 def test_track_image_request(client):
@@ -104,6 +105,41 @@ def test_daylist_playlist_same_seed(client):
     assert len(playlist_two) == 50
 
     assert playlist_one == playlist_two
+
+
+@freeze_time("2025-12-01 12:00:00")
+def test_daylist_title_monday(client):
+    response = client.get("/api/daylist")
+    assert response.status_code == HTTPStatus.OK
+    assert 'monday' in response.json["title"].lower()
+
+
+@freeze_time("2025-12-05 12:00:00")
+def test_daylist_title_friday(client):
+    response = client.get("/api/daylist")
+    assert response.status_code == HTTPStatus.OK
+    assert 'friday' in response.json["title"].lower()
+
+
+@freeze_time("2025-12-01 08:30:00")
+def test_daylist_title_morning(client):
+    response = client.get("/api/daylist")
+    assert response.status_code == HTTPStatus.OK
+    assert 'morning' in response.json["title"].lower()
+
+
+@freeze_time("2025-12-01 14:30:00")
+def test_daylist_title_afternoon(client):
+    response = client.get("/api/daylist")
+    assert response.status_code == HTTPStatus.OK
+    assert 'afternoon' in response.json["title"].lower()
+
+
+@freeze_time("2025-12-01 21:30:00")
+def test_daylist_title_evening(client):
+    response = client.get("/api/daylist")
+    assert response.status_code == HTTPStatus.OK
+    assert 'evening' in response.json["title"].lower()
 
 
 def test_daylist_title_different(client):
