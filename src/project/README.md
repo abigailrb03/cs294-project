@@ -24,8 +24,11 @@
         - [Resources](#resources-2)
         - [Tests](#tests-2)
         - [View Your Daylist](#view-your-daylist)
+    - [Task 4: Use LLMs to generate a playlist title](#task-4-use-llms-to-generate-a-playlist-title)
+        - [Resources](#resources-3)
+        - [Tests](#tests-3)
     - [Running unit tests](#running-unit-tests)
-    - [Resources](#resources-3)
+    - [Resources](#resources-4)
 
 
 ## Background
@@ -466,20 +469,30 @@ you can view the fruits of your labor on the frontend!
 
 Rather than having the same playlist `title` every time, let's generate a title based on the songs in our playlist! This is similar to the way Spotify automatically generates a title for your *Daylist*.
 
-To generate playlist titles, we will use generative Artificial Intelligence (AI), specifically [Large Language Models (LLMs)](https://en.wikipedia.org/wiki/Large_language_model). These models are trained on large amounts of data and utilize math to find underlying patterns in the training data. Based on these patterns, models work to predict language patterns and replicate human language ("natural language"). 
+To generate playlist titles, we will use generative Artificial Intelligence (AI), specifically [Large Language Models (LLMs)](https://en.wikipedia.org/wiki/Large_language_model). These models are trained on large amounts of data and utilize math to find underlying patterns in the training data. Based on these patterns, models work to predict language patterns and replicate human language ("natural language").
 
 There are thousands of models available for use and ways to use them. For simplicity and privacy reasons, we will be using [Ollama](https://ollama.com/), a unified platform and framework to use various LLM models for free that doesn't require an account. To get started:
 
 1. Install the [Ollama desktop app](https://ollama.com/download).
-2. Choose a model from their list of [available models](https://ollama.com/search). We recommend using `llama3.2:1b` (Llama is Meta's open-source LLM, the version is 3.2, and there are 1 billion parameters in this model). It will take up about 1.3 GB of space. You are free to try and play around with other models as well. Ollama supports "cloud" models -- we do not recommend this because it requires creating an account and you will have usage limits. (By default, Ollama models are downloaded into your computer for local use).
-    - Once you've chosen a model, you can install it by clicking the download icon in the Ollama desktop app,
-3. Play around with different prompts within the Ollama app. The process of iterating on different prompts to get the best output is known as *prompt engineering*. You may have experimented with this process in Task 1A when you prompted an LLM to assist in designing the `Song` and `DataAccessObject` classes. Once you have found a prompt that works well for you, save it somewhere where you can access it later. 
-4. You should use the LLM to generate an adjective and a progressive verb, for instance "soulful writing" or "hopeful yearning"; you should then attach this prefix to the current time of day (for instance "monday morning"). 
+2. Choose a model from their list of [available models](https://ollama.com/search). We recommend using `llama3.2:1b` (Llama is Meta's open-source LLM, the version is 3.2, and there are 1 billion parameters in this model). It will take up about 1.3 GB of space. You are free to try and play around with other models as well. Ollama supports "cloud" models -- we do not recommend this because it requires creating an account, setting up payment, and you will have usage limits. (By default, Ollama models are downloaded into your computer for local use). Once you've chosen a model, you can install it two ways:
+    - By clicking the download icon in the Ollama desktop app
+    - Running the `ollama pull <model>` command in your terminal, e.g. `ollama run llama3.2:1b`
+3. Play around with different prompts within the Ollama app. The process of iterating on different prompts to get the best output is known as *prompt engineering*. You may have experimented with this process in Task 1A when you prompted an LLM to assist in designing the `Song` and `DataAccessObject` classes. Once you have found a prompt that works well for you, save it somewhere where you can access it later.
+4. You should use the LLM to generate an adjective and a progressive verb, for instance "soulful writing" or "hopeful yearning"; you should then attach this prefix to the current time of day (for instance "monday morning"). For example, the full playlist title could be "hopeful yearning monday morning."
+    - We define `'Morning'` as between 6 AM - 12 PM, exclusive
+    - We define `'Afternoon'` as between 12 PM - 6 PM, exclusive
+    - We define `'Evening'` as between 6 PM - 6 AM, exclusive
 
 > [!TIP]
-> python's built in `datetime` module allows you to access the current time. See resources below for more information
+> Python's built in `datetime` module allows you to access the current time. See resources below for more information.
 
-Here is some starter code you can use to generate a response:
+> [!NOTE]
+> Because LLMs are non-deterministic, our unit tests just verify that you generate text that is different
+> when we call the API endpoint multiple times. Do not worry if the LLM doesn't generate exactly the format
+> you want, but just get it as close as possible with prompt engineering.
+
+Here is some starter code you can use to generate a response. We recommend putting this before your existing code
+from Task 3:
 
 ```py
 response: ChatResponse = chat(
@@ -494,17 +507,15 @@ response: ChatResponse = chat(
 )
 title_prefix = response.message.content
 
-# This dictionary may be useful for transforming the day of the week into a string
-int_to_day = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+# This list may be useful for transforming the day of the week into a string
+int_to_day: list[str] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
-day_of_week: str = ________
-
-time_of_day: str = ________ # You may use multiple lines here, ensure 
-title: str = ________
+day_of_week: str = ________ # Convert an integer (0-6) to the name of the day of week
+time_of_day: str = ________ # You may use multiple lines here. Convert the current time to 'Morning', 'Afternoon', or 'Evening'
+title: str = ________ # Make sure to change the value of the title in the API response
 ```
 
-
-## Resources
+### Resources
 
 - **LLM:** [Ollama](https://docs.ollama.com/quickstart#python)
 - **Datetime:** Python `datetime` module

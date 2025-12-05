@@ -141,7 +141,7 @@ def daylist():
     time_of_day = current_datetime.hour  # 0 to 24
     if 6 <= time_of_day < 12:
         time_of_day = "Morning"
-    elif 12 <= time_of_day < 6:
+    elif 12 <= time_of_day < 18:
         time_of_day = "Afternoon"
     else:
         time_of_day = "Evening"
