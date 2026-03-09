@@ -1,6 +1,7 @@
 import pandas as pd
 import requests
 from dotenv import dotenv_values
+from tqdm import tqdm
 
 env_vars = dotenv_values(".env")
 
@@ -8,8 +9,7 @@ songs_df = pd.read_csv("./song_survey_responses.csv")
 songs_df.rename(
     columns={
         songs_df.columns[0]: "time",
-        songs_df.columns[1]: "email",
-        songs_df.columns[2]: "song_link",
+        songs_df.columns[1]: "song_link",
     },
     inplace=True,
 )
@@ -30,7 +30,7 @@ else:
     print("Error:", response.status_code, response.text)
 
 
-song_metadata_df = songs_df[["song_link", "song_id"]]
+song_metadata_df = songs_df[["song_link", "song_id"]].drop_duplicates()
 song_metadata_df["track_name"] = None
 song_metadata_df["artist_name"] = None
 song_metadata_df["album_name"] = None
@@ -39,7 +39,7 @@ song_metadata_df["duration"] = None
 
 headers = {"Authorization": f"Bearer {access_token}"}
 
-for idx, song_id in enumerate(song_metadata_df["song_id"]):
+for idx, song_id in tqdm(enumerate(song_metadata_df["song_id"]), total=len(song_metadata_df)):
     url = f"https://api.spotify.com/v1/tracks/{song_id}"
     response = requests.get(url, headers=headers)
 
