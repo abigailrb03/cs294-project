@@ -6,4 +6,5 @@ dependencies = [
     "pandas>=2.3.3",
     "python-dotenv>=1.2.1",
     "requests>=2.32.5",
+    "tqdm>=4.67.3",
 ]
