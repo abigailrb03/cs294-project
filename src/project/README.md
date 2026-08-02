@@ -72,9 +72,17 @@ An important part of this project is learning how to work like a real software e
 
 ## Task 0: Setup
 
+**System Requirements**
+
+In order to follow along, you will need:
+
+- Python >= 3.11.14 (see the `.python-version` file at the root of the repository)
+- macOS 14 Sonoma or later, Linux, or Windows 10 or later to install Ollama desktop app
+
 Follow the instructions below to setup your development environment locally.
 
-1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), a cross-platform command line interface (CLI) to manage Python projects, versions, and dependencies. You can install `uv` however you wish but we recommend using the standalone installer by running one of these commands depending on your operating system:
+1. Install the [Ollama desktop app](https://ollama.com/download).
+2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), a cross-platform command line interface (CLI) to manage Python projects, versions, and dependencies. You can install `uv` however you wish but we recommend using the standalone installer by running one of these commands depending on your operating system:
     - MacOS or Unix:
 
     ```sh
@@ -87,10 +95,10 @@ Follow the instructions below to setup your development environment locally.
     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
     ```
 
-    > [!NOTE]
-    > A CLI is a program that you can run in your terminal by using different commands.
+> [!NOTE]
+> A CLI is a program that you can run in your terminal by using different commands.
 
-2. Setup your [virtual environment](https://docs.python.org/3/library/venv.html) and initialize your app's database:
+3. Setup your [virtual environment](https://docs.python.org/3/library/venv.html) and initialize your app's database:
 
 ```sh
 uv run flask --app daylist init-db
@@ -129,7 +137,7 @@ uv run flask --app daylist --debug run
 Then go to [http://127.0.0.1:5000](http://127.0.0.1:5000) to view the web app!
 You should see something like this if everything works properly:
 
-![Simple web app that says "Hello CS88C student! Go to the Songs Page!"](home.png)
+![Simple web app that says "Hello CS 61A student! Go to the Songs Page!"](home.png)
 
 You can keep this local web server running as you work on the project. Whenever you want to quit the server, press `Ctrl + C` in your terminal.
 
@@ -253,7 +261,7 @@ False
 - **OOP in Python**
     - [`__eq__` method](https://docs.python.org/3/reference/datamodel.html#object.__eq__)
     - [`__repr__` method](https://docs.python.org/3/reference/datamodel.html#object.__repr__)
-    - [`__repr__` method](https://docs.python.org/3/reference/datamodel.html#object.__str__)
+    - [`__str__` method](https://docs.python.org/3/reference/datamodel.html#object.__str__)
 
 ### Tests
 
@@ -473,12 +481,11 @@ To generate playlist titles, we will use generative Artificial Intelligence (AI)
 
 There are thousands of models available for use and ways to use them. For simplicity and privacy reasons, we will be using [Ollama](https://ollama.com/), a unified platform and framework to use various LLM models for free that doesn't require an account. To get started:
 
-1. Install the [Ollama desktop app](https://ollama.com/download).
-2. Choose a model from their list of [available models](https://ollama.com/search). We recommend using `llama3.2:1b` (Llama is Meta's open-source LLM, the version is 3.2, and there are 1 billion parameters in this model). It will take up about 1.3 GB of space. You are free to try and play around with other models as well. Ollama supports "cloud" models -- we do not recommend this because it requires creating an account, setting up payment, and you will have usage limits. (By default, Ollama models are downloaded into your computer for local use). Once you've chosen a model, you can install it two ways:
+1. Choose a model from their list of [available models](https://ollama.com/search). We recommend using `llama3.2:1b` (Llama is Meta's open-source LLM, the version is 3.2, and there are 1 billion parameters in this model). It will take up about 1.3 GB of space. You are free to try and play around with other models as well. Ollama supports "cloud" models -- we do not recommend this because it requires creating an account, setting up payment, and you will have usage limits. (By default, Ollama models are downloaded into your computer for local use). Once you've chosen a model, you can install it two ways:
     - By clicking the download icon in the Ollama desktop app
     - Running the `ollama pull <model>` command in your terminal, e.g. `ollama run llama3.2:1b`
-3. Play around with different prompts within the Ollama app. The process of iterating on different prompts to get the best output is known as *prompt engineering*. You may have experimented with this process in Task 1A when you prompted an LLM to assist in designing the `Song` and `DataAccessObject` classes. Once you have found a prompt that works well for you, save it somewhere where you can access it later.
-4. You should use the LLM to generate an adjective and a progressive verb, for instance "soulful writing" or "hopeful yearning"; you should then attach this prefix to the current time of day (for instance "monday morning"). For example, the full playlist title could be "hopeful yearning monday morning."
+2. Play around with different prompts within the Ollama app. The process of iterating on different prompts to get the best output is known as *prompt engineering*. You may have experimented with this process in Task 1A when you prompted an LLM to assist in designing the `Song` and `DataAccessObject` classes. Once you have found a prompt that works well for you, save it somewhere where you can access it later.
+3. You should use the LLM to generate an adjective and a progressive verb, for instance "soulful writing" or "hopeful yearning"; you should then attach this prefix to the current time of day (for instance "monday morning"). For example, the full playlist title could be "hopeful yearning monday morning."
     - We define `'Morning'` as between 6 AM - 12 PM, exclusive
     - We define `'Afternoon'` as between 12 PM - 6 PM, exclusive
     - We define `'Evening'` as between 6 PM - 6 AM, exclusive

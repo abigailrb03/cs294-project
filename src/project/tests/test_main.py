@@ -6,4 +6,4 @@ def test_homepage(client):
     response = client.get("/")
     assert response.status_code == HTTPStatus.OK
     # Check that the default person variable is rendered
-    assert b"CS88C student" in response.data
+    assert b"CS 61A student" in response.data
