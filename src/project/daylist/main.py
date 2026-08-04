@@ -10,7 +10,7 @@ bp = Blueprint("main", __name__)
 
 @bp.route("/")
 def run():
-    return render_template("app.html", person="CS88C student")
+    return render_template("app.html", person="CS 61A student")
 
 
 @bp.route("/songs")
