@@ -57,7 +57,7 @@ def track_image():
     # BEGIN SOLUTION PROMPT="dao = _______"
     dao = DataAccessObject(db.get_db())
     # END SOLUTION
-    # BEGIN SOLUTION PROMPT="all_songs = _______"
+    # BEGIN SOLUTION PROMPT="song = _______"
     song = dao.get_song_by_title_and_artist(song_title, artist_name)
     # END SOLUTION
 
@@ -135,21 +135,23 @@ def daylist():
         "Saturday",
         "Sunday",
     ]
-    current_datetime = datetime.now()
-    day_of_week = int_to_day[current_datetime.weekday()]  # 0 to 6, Mon-Sun
+    now = datetime.now()
+    day_of_week = int_to_day[now.weekday()]  # 0 to 6, Mon-Sun
 
-    time_of_day = current_datetime.hour  # 0 to 24
+    time_of_day = now.hour  # 0 to 24
     if 6 <= time_of_day < 12:
         time_of_day = "Morning"
     elif 12 <= time_of_day < 18:
         time_of_day = "Afternoon"
     else:
         time_of_day = "Evening"
+
+    title = f"{title_prefix} {day_of_week} {time_of_day}"
     # END SOLUTION
 
     result = {
         # BEGIN SOLUTION PROMPT="'title': 'manic pixie dream girl monday',"
-        "title": f"{title_prefix} {day_of_week} {time_of_day}",
+        "title": title,
         # END SOLUTION
         "image": "https://img.freepik.com/premium-photo/blue-neon-color-gradient-horizontal-background_653449-8801.jpg",
         "playlist": [],
@@ -175,6 +177,6 @@ def daylist():
     result["playlist"] = chosen_songs
     # END SOLUTION
 
-    # BEGIN SOLUTION PROMPT="return = _______"
+    # BEGIN SOLUTION PROMPT="return jsonify(_______), HTTPStatus._______"
     return jsonify(result), HTTPStatus.OK
     # END SOLUTION
