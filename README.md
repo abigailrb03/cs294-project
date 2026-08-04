@@ -10,7 +10,7 @@ Rebecca Dang (@phrdang, rdang [at] berkeley [dot] edu), advised by
 Profs. Lisa Yan (yanlisa [at] berkeley [dot] edu) and Michael Ball
 (ball [at] berkeley [dot] edu) at UC Berkeley through CS 294-189 Teaching at Scale.
 
-[Google Drive materials](https://docs.google.com/document/d/1fDjmX4Y9SwsItC0m_UQPmtVgq9kvGf6audSEduDCJg8/edit?usp=sharing)
+[Google Drive materials](https://drive.google.com/drive/folders/1VEHW65rTjXktB3lfmgxmQEFzi4K95ONf?usp=sharing)
 
 - `project.zip` is the student-facing starter code
 - CS294: Student Design Doc is the student-facing design doc template for Task 1A
